@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La Oveja Negra – Carta</title>
+<meta name="claude:search" content="Carta digital interactiva de La Oveja Negra, una parrillería. Incluye salchipapas, hamburguesas, alitas, parrillas, cortes, combos, jugos y cócteles con precios en soles. Se puede buscar un plato, saltar entre categorías y armar un pedido con total. Diseño oscuro con dorado y rojo brasa, parecido a un menú QR de restaurante.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ece1,#141110);--bg2:light-dark(#fbf5ec,#1d1916);--card:light-dark(#fffaf2,#1f1b18);--tx:light-dark(#231c17,#f3ebe1);--mu:light-dark(#665a4f,#aaa095);--ln:light-dark(#dccdb9,#38322d);--gold:#f2b705;--gt:light-dark(#8a5a00,#f5b301);--red:light-dark(#b3282d,#c9343b);--on:#1a1405;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:inherit;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.45 Barlow,system-ui,sans-serif;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg2);z-index:45;opacity:0;transition:opacity .2s}
+body.sd::before{opacity:1}
+h1,h2,.nm{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.03em}
+.sc{font-family:Caveat,'Segoe Script',cursive;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,rgba(201,52,59,.23),transparent 54%),#100d0c;color:#f6efe6;text-align:center;padding:20px 16px 24px;border-bottom:1px solid #493027}
+.brand-mark{display:flex;justify-content:center;align-items:center;gap:9px;color:#f2b705;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.22em;margin-bottom:4px}
+.brand-mark::before,.brand-mark::after{content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,#f2b705)}
+.brand-mark::after{transform:scaleX(-1)}
+.brand-sheep{width:66px;height:57px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,255,255,.12));margin:0 auto 4px}
+.hero::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-55%;height:90%;background:radial-gradient(ellipse at 50% 100%,rgba(255,106,43,.6),rgba(201,52,59,.28) 42%,transparent 70%);animation:glow 3.2s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.5;transform:scale(1.07)}}
+.hero>*{position:relative;z-index:1}
+.la{display:block;font-size:36px;color:var(--gold);transform:rotate(-4deg);margin-bottom:-8px}
+.hero h1{font-size:clamp(42px,11vw,64px);line-height:.92}
+.hero .sc{font-size:18px;color:#f1d9a6;max-width:520px;margin:8px auto 0;line-height:1.2}
+.go{margin-top:20px;border:0;background:var(--gold);color:var(--on);font-weight:600;padding:11px 26px;border-radius:99px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg2);border-bottom:1px solid var(--ln);padding:10px 14px 0}
+.top[hidden]{display:none}
+.stepbar{display:flex;align-items:center;gap:12px;max-width:980px;margin:0 auto;padding-bottom:10px}
+.back{border:1px solid var(--ln);border-radius:99px;background:transparent;padding:8px 13px;color:var(--gt);font-weight:600;white-space:nowrap}
+.step-title{font:400 28px 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
+.step-caption{margin-left:auto;color:var(--mu);font-size:12px}
+.q{display:block;width:100%;max-width:980px;margin:0 auto;padding:11px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--bg)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:980px;margin:10px auto 0;padding:4px;border:1px solid var(--ln);border-radius:14px;background:var(--bg)}
+.tab{border:0;border-radius:10px;background:transparent;padding:10px 12px;font-weight:600;color:var(--mu);transition:background .2s,color .2s,transform .2s}
+.tab.on{background:var(--gold);color:var(--on);box-shadow:0 3px 12px rgba(0,0,0,.16)}
+.tab:active{transform:scale(.98)}
+.group-note{max-width:980px;margin:16px auto 0;padding:12px 14px;border:1px solid var(--ln);border-left:4px solid var(--gold);border-radius:12px;color:var(--mu);font-size:14px}
+.chips{position:relative;display:flex;gap:8px;max-width:980px;margin:0 auto;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;white-space:nowrap;border:1px solid var(--ln);background:transparent;padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.chip.on{background:var(--gold);color:var(--on);border-color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:0 14px 28px}
+.home-screen{max-width:760px;margin:22px auto 0}
+.home-prompt{text-align:center;margin-bottom:16px}
+.home-prompt strong{display:block;font:400 27px 'Bebas Neue',Impact,sans-serif;letter-spacing:.05em}
+.home-prompt span{color:var(--mu);font-size:14px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:224px;border:1px solid #57402b;border-radius:18px;padding:0;text-align:left;background:#17110f;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.2);isolation:isolate}
+.choice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .35s}
+.choice:hover img{transform:scale(1.05)}
+.choice::after{content:"";position:absolute;inset:25% 0 0;z-index:-1;background:linear-gradient(180deg,transparent,rgba(0,0,0,.9))}
+.choice-copy{padding:16px}
+.choice-icon{font-size:24px}
+.choice b{display:block;font:400 32px 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em}
+.choice small{color:#e7d8c8}
+.choice-arrow{position:absolute;right:14px;bottom:22px;color:var(--gold);font-size:22px}
+.chalk-rule{height:3px;width:84px;margin:0 auto 16px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--red),var(--gold),transparent);transform:rotate(-2deg)}
+.category-banner{position:relative;overflow:hidden;min-height:116px;margin:6px 0 16px;border-radius:16px;background:#17110f;border:1px solid #493a30}
+.category-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.67}
+.category-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,8,.9),rgba(12,9,8,.15))}
+.category-banner-copy{position:relative;z-index:1;padding:18px;color:white}
+.category-banner-copy b{display:block;font:400 27px 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em}
+.category-banner-copy span{font-size:13px;color:#f0d9c2}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-card{min-height:105px;position:relative;display:grid;grid-template-columns:52px 1fr 18px;align-items:center;gap:10px;text-align:left;border:1px solid var(--ln);border-radius:14px;background:var(--card);padding:12px;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.category-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:14px 0 0 14px;background:linear-gradient(var(--red),var(--gold))}
+.category-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:color-mix(in srgb,var(--gold) 12%,var(--bg));font-size:27px}
+.category-card b{display:block;font:400 21px 'Bebas Neue',Impact,sans-serif;line-height:1.05}
+.category-card small{display:block;margin-top:5px;color:var(--mu);font-size:12px;line-height:1.25}
+.category-arrow{color:var(--gt);font-size:20px}
+.product-heading{padding:16px 2px 5px}
+.product-heading h2{font-size:36px}
+.product-heading p{margin-top:6px;color:var(--mu);font-size:14px}
+section{padding-top:30px;scroll-margin-top:130px}
+.shd{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+h2{font-size:40px;line-height:1}
+h2::after{content:"";display:block;height:4px;width:70px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.shd .sc{color:var(--gt);font-size:23px}
+.nt{color:var(--mu);font-size:14px;margin:8px 0 0}
+.pl{margin-top:12px;background:var(--card);border:1px solid var(--ln);border-top:3px solid var(--red);border-radius:18px;padding:4px 18px;box-shadow:0 12px 26px rgba(0,0,0,.12)}
+@media(min-width:820px){.pl{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}}
+.it{padding:14px 0;border-bottom:1px solid var(--ln)}
+.r1{display:flex;align-items:center;gap:8px}
+.item-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--gold) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 24%,var(--ln));font-size:23px}
+.item-name{min-width:0;flex:none}
+.nm{font-size:25px;line-height:1.1}
+.dl{flex:1;min-width:14px;border-bottom:2px dotted var(--ln)}
+.pr{color:var(--gt);font-weight:600;white-space:nowrap}
+.r2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:3px}
+.d{color:var(--mu);font-size:14.5px}
+.b{flex:none;border:0;border-radius:99px;background:var(--red);color:#fff;width:36px;height:36px;font-size:20px;line-height:1;font-weight:600}
+.q2{flex:none;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--ln);border-radius:99px;padding:2px}
+.q2 .b{width:32px;height:32px}
+.q2 span{min-width:18px;text-align:center;font-weight:600}
+.order-intro{display:flex;align-items:center;gap:12px;margin:14px 0;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,var(--bg));border:1px solid var(--ln)}
+.order-intro .oi{font-size:25px}
+.order-intro p{color:var(--mu);font-size:13px}
+.li{align-items:flex-start;padding:14px 0}
+.li-main{display:flex;gap:11px;min-width:0;flex:1}
+.li-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--red) 12%,var(--bg));font-size:22px}
+.li-copy{min-width:0}
+.li-copy b{display:block;line-height:1.2}
+.li-copy .d{font-size:12.5px;margin-top:4px}
+.li-price{font-size:13px;color:var(--gt);font-weight:600;margin-top:5px}
+.li-controls{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.line-total{font-size:13px;font-weight:600;white-space:nowrap}
+.total-box{margin-top:16px;padding:14px 0 2px;border-top:1px solid var(--ln)}
+.total-box .tt{margin:0}
+.pn h2{display:flex;align-items:center;gap:10px}
+.pn h2::before{content:"🧾";font-family:system-ui;font-size:25px}
+.none{text-align:center;color:var(--mu);padding:60px 0}
+footer{text-align:center;padding:44px 20px 20px;color:var(--gt);font-size:24px;line-height:1.25}
+footer small{display:block;margin-top:14px;font:400 13px Barlow,system-ui,sans-serif;color:var(--mu)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar.on{display:block}
+.bar button{display:flex;justify-content:space-between;width:100%;max-width:560px;margin:0 auto;border:0;border-radius:16px;background:var(--gold);color:var(--on);font-weight:600;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ov{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;background:rgba(0,0,0,.6)}
+.ov.on{display:flex}
+.pn{width:100%;max-width:560px;margin:0 auto;max-height:82vh;overflow:auto;background:var(--bg2);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--ln)}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 4px;font-size:22px;font-weight:600}
+.acts{display:flex;gap:10px;align-items:center}
+.acts .go{flex:1;margin-top:10px}
+.g2{margin-top:10px;border:1px solid var(--ln);background:transparent;border-radius:99px;padding:11px 18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:420px){.choice{min-height:185px}.choice-copy{padding:12px}.choice b{font-size:28px}.category-card{grid-template-columns:42px 1fr 14px;gap:8px;padding:10px;min-height:100px}.category-icon{width:40px;height:40px;font-size:23px}.category-card b{font-size:19px}.step-caption{display:none}}
+</style>
+</head>
+<body>
+<header class="hero"><img class="brand-sheep" id="brand-logo" src="data:image/png;base64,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" alt="Emblema de oveja de La Oveja Negra"><div class="brand-mark">Parrilla &amp; bar</div><h1>La Oveja Negra</h1><p class="sc">Donde ser diferente sabe mejor.</p></header>
+<div class="top" id="top" hidden><div class="stepbar"><button class="back" id="back" type="button">‹ Volver</button><div class="step-title" id="step-title"></div><span class="step-caption" id="step-caption">El sabor de las brasas</span></div></div>
+<main id="m"></main>
+<footer id="foot"><p class="sc">Si te preocupa la dieta… también vendemos agua.</p><p class="sc">El gimnasio no te va a abrazar. Nosotros sí.</p><small>Precios en soles (S/).</small><small>Imágenes de referencia: carta pública de La Oveja Negra · FlipHTML5.</small></footer>
+<div class="bar" id="bar"><button id="ob"><span id="bt"></span><b id="tp"></b></button></div>
+<div class="ov" id="ov"><div class="pn"><h2>Tu pedido</h2><div class="order-intro"><span class="oi" aria-hidden="true">🍽️</span><div><b>Esto es lo que elegiste</b><p>Revisa los productos y sus cantidades antes de pedir.</p></div></div><div id="li"></div><div class="total-box"><div class="tt"><span>Total</span><b id="tot"></b></div></div><div class="acts"><button class="g2" id="em">🗑 Vaciar</button><button class="go" id="cl">＋ Seguir viendo</button></div></div></div>
+<script>
+const D=[
+{n:'Salchipapas',e:'🍟',i:[
+['Salchipapa Clásica',11,'Papas fritas especiadas, chorizo, salchicha arequipeña, salchicha clásica y salchicha ahumada.'],
+['Salchipapa Especial',16,'Papas fritas especiadas, chorizo, tocino, salchicha arequipeña, clásica y ahumada, huevo frito y salsas.'],
+['Salchi Parrillera',22,'Papas fritas especiadas, trozos de res, chorizo a la parrilla, queso paria dorado y chimichurri.'],
+['Chanchipapa',24,'Papas fritas especiadas con trozos de panceta de cerdo, chimichurri, salchicha ahumada y tocino.']]},
+{n:'Hamburguesas',e:'🍔',o:'Todas con guarnición de papas fritas.',i:[
+['Llenadora',17,'Pan, hamburguesa a la parrilla, queso tilsi, chorizo, chimichurri, lechuga y tomate.'],
+['Golosa',18,'Pan, hamburguesa a la parrilla, huevo a la inglesa, tocino, cebolla caramelizada y salsa secreta.'],
+['La Picosa',22,'Pan, hamburguesa a la parrilla, queso tilsi, tocino crocante, pepinillo encurtido y salsa Emmy.'],
+['Pecadora',24,'Pan, doble hamburguesa a la parrilla, doble queso tilsi, doble tocino, salsa secreta, lechuga y tomate.']]},
+{n:'Alitas',e:'🍗',s:'Estas alitas no vuelan… pero te elevan.',o:'Cada porción trae 6 alitas con papas fritas especiadas y salsas.',i:[
+['Alitas Parrilleras',19,'Crocantes, envueltas en salsa parrillera ahumada.'],
+['Alitas Tropical',19,'Salsa de mango con toques picantes, sabor especiado tropical y curry.'],
+['Alitas Garlic Parmesan',22,'Salsa de ajo y especias, envueltas en queso parmesano y chispas de tocino.'],
+['Alitas Oveja Negra',19,'Bañadas en salsa de maíz morado y jamaica.'],
+['Alitas BBQ',19,'Bañadas en salsa BBQ.'],
+['Alitas Pachamanqueras',19,'Bañadas en salsa con hierbas andinas y chispas de tocino.'],
+['Alitas Acevichadas',19,'Envueltas en salsa ácida.'],
+['Alitas Búfalo',19,'Cubiertas de salsa picante, ahumadas.'],
+['Alitas Pica Fresa',19,'Envueltas en dulce de fresa con toque picante y mantequilla.']]},
+{n:'Parrillas',e:'🥩',s:'Sí, sabemos que vas a volver.',i:[
+['Anticucho de Corazón',17.9,'2 palos de anticucho jugoso ahumado al carbón, chorizo artesanal y papas doradas.'],
+['Parrilla de Pollo',21.9,'Filete de pollo a la parrilla, chorizo artesanal, papas doradas, ensalada y chimichurry.'],
+['Parrilla de Cerdo',21.9,'Chuleta sazonada al estilo del chef, chorizo artesanal, papas doradas, ensalada y chimichurry.'],
+['Parrilla de Res',23.9,'Chuleta sazonada al estilo del chef, chorizo artesanal, papas doradas, ensalada y chimichurry.'],
+['Parrilla Ovejada',27.9,'Chuleta de cordero ahumado, chorizo artesanal, salchicha arequipeña, papas doradas, ensalada y chimichurry.'],
+['Cerdito BBQ',29.9,'Panceta de cerdo laqueada con salsa BBQ, láminas de tocino a la parrilla, papas fritas y ensalada.']]},
+{n:'Cortes',e:'🔥',o:'Todos con chorizo artesanal, choclo, chimichurry, papas doradas y ensalada.',i:[
+['Asado de Tira',35,'Asado de tira de 380 gr.'],
+['Entraña Fina',35,'Entraña fina de 300 gr.'],
+['Picaña',45,'Jugosa picaña de 350 gr.'],
+['Cuadril',45,'Jugoso cuadril de 450 gr.'],
+['Bife Ancho',45,'Sabroso bife ancho de 450 gr.'],
+['T Bone',50,'Exquisito T Bone de 450 gr.'],
+['Tomahawk',95,'Imponente tomahawk de 1 kg.']]},
+{n:'Combos',e:'🍻',i:[
+['Combo Alitas Rebeldes',25.9,'8 piezas de alitas bañadas en cuatro sabores (BBQ, Búfalo, Acevichadas y Pachamanqueras) con papas fritas y salsas.'],
+['Combo Salvaje',23.9,'4 piezas de alitas bañadas en un solo sabor a escoger, con nuestra salchipapa clásica.'],
+['Combo Para la Manada',49.9,'18 piezas de alitas bañadas en 3 sabores a escoger, con papas fritas especiadas y salsas.'],
+['Combo Dúo Parrillero',48.9,'Parrilla de res y cerdo, chorizo, salchicha arequipeña, 1 brocheta de anticucho, papas doradas, ensaladas y salsas.'],
+['Combo Parrillero Familiar',83,'Parrilla de res, cerdo y pollo con 3 brochetas de anticucho, chorizo, 2 salchichas arequipeñas, papas doradas, ensalada y salsas.']]},
+{n:'Para refrescar el alma negra',c:'Refrescos',e:'🍋',i:[
+['Limonada Especial',12,'1 litro de limonada con esencia herbal de hierba luisa.'],
+['Fresada',15,'1 litro de refrescante bebida a base de pulpa de fresa y hierba buena.'],
+['Agua del Chavo',15,'1 litro de jugo de mango que sabe a piña pero es de limón.'],
+['La Colorada',14,'1 litro de bebida a base de piña y flor de Jamaica.']]},
+{n:'Calientes',e:'☕',i:[
+['Ponche Virgen',16,'1 litro de infusión de cacao con frutos (piña, maracuyá y manzana).'],
+['Super Infusión',12,'1 litro de infusión con hierbas (hierba luisa, cedrón, canela).'],
+['Emoliente',12,'1 litro de típica bebida carretillera.']]},
+{n:'Sin compartir',e:'🥤',i:[
+['Limonada del Bosque',8.9,'Bebida refrescante a base de frutos rojos y limón.'],
+['Limonada Tropical',8.9,'Bebida alimonada a base de jugo de naranja e infusión de airampo.'],
+['Jugos',8,'Jugo de pulpa de fruta (piña, fresa, mango, arándano).'],
+['Frappes',12,'Bebida helada con crema de chantilly (maracuyá, fresa, mango, café, chocolate, vainilla).']]},
+{n:'La firma de la oveja',c:'Firma de la oveja',e:'🍸',i:[
+['Leche de Oveja',19,'Coctel digestivo a base de pisco y presentación cremosa.'],
+['Beso Blanco',20,'Coctel tropical y suave a base de ron y toques ácidos.'],
+['Pecado Tropical',20,'Coctel cremoso a base de amaretto y maracuyá.']]},
+{n:'La manada brinda',c:'Manada brinda',e:'🍷',i:[
+['Sangría Clásica',30,'1 litro de sangría a base de vino seco con zumo de naranja y fruta.'],
+['Sangría Argentina',36,'1 litro de sangría a base de vino tinto, pisco y frutos picados.'],
+['Mojito (litro)',36,'1 litro del coctel mojito clásico.'],
+['Daiquiri (litro)',34,'1 litro de coctel a base de ron blanco, en 2 sabores a escoger (fresa o durazno).']]},
+{n:'Clásicos sin rodeos',c:'Clásicos',e:'🍹',i:[
+['Chilcano',15,'Coctel tradicional a base de pisco e insumos cítricos.'],
+['Mojito',15,'Refrescante coctel a base de ron blanco, hierba buena y soda.'],
+['Daiquiri',15,'Coctel cubano a base de ron blanco con zumo fresco de limón.'],
+['Piña Colada',17,'Bebida tropical a base de ron, piña y coco.'],
+['Blue Hawaiano',17,'Coctel tiki a base de wodka y cítricos como piña.'],
+['Pisco Sour',18,'Coctel emblemático peruano de textura cremosa con toques ácidos.'],
+['Macchupichu',18,'Coctel de 3 tiempos a base de pisco y jarabes frutales como naranja y granada.'],
+['Cosmopolita',16,'Coctel agridulce a base de vodka y con triple seco.'],
+['Orgasmo',18,'Coctel dulce, suave y cremoso con licores a base de café y almendras.'],
+['Gin Tonic',16,'Coctel a base de gin ginebra y agua tónica.'],
+['Margarita Corona',25,'Coctel a base de tequila, licor cítrico y botella de Corona.']]}
+];
+const $=s=>document.querySelector(s),P=v=>'S/ '+v.toFixed(2),cart={};
+const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const it=id=>{const k=id.split('-');return D[k[0]].i[k[1]]};
+function ico(name,fallback){const n=N(name),rules=[[/salchi|papa|papas/,'🍟'],[/hamburg|llenadora|golosa|pecadora|picosa/,'🍔'],[/alita|pollo/,'🍗'],[/parrilla|anticucho|cerdito|asado|entraña|picaña|cuadril|bife|t bone|tomahawk|cerdo|res/,'🥩'],[/combo/,'🍱'],[/limonada|fresada|colorada|agua del chavo/,'🍋'],[/jugo|frappe/,'🥤'],[/ponche|infusion|emoliente/,'☕'],[/sangria|vino/,'🍷'],[/mojito|daiquiri|chilcano|pisco|coctel|cosmopolita|gin tonic|margarita|piña colada|blue hawaiano|leche de oveja|beso blanco|pecado tropical/,'🍹']];return rules.find(([re])=>re.test(n))?.[1]||fallback}
+let group='food',view='home',category=null;
+function ctl(id){const n=cart[id]||0;return n?`<div class="q2"><button class="b" data-s="${id}" aria-label="Quitar">−</button><span>${n}</span><button class="b" data-a="${id}" aria-label="Agregar">+</button></div>`:`<button class="b" data-a="${id}" aria-label="Agregar">+</button>`}
+const info={
+ 'Salchipapas':['Papas crocantes, chorizo y salsas de la casa.','🍟'],
+ 'Hamburguesas':['A la parrilla, con guarnición de papas.','🍔'],
+ 'Alitas':['Porciones crocantes con sabores para elegir.','🍗'],
+ 'Parrillas':['El aroma de las brasas y los acompañamientos de la casa.','🥩'],
+ 'Cortes':['Cortes a la parrilla para disfrutar sin apuro.','🔥'],
+ 'Combos':['Combinaciones para compartir en manada.','🍱'],
+ 'Para refrescar el alma negra':['Limonadas y refrescos frutales de la casa.','🍋'],
+ 'Calientes':['Infusiones para una pausa calentita.','☕'],
+ 'Sin compartir':['Jugos y frappés para ti.','🥤'],
+ 'La firma de la oveja':['Cócteles de la casa.','🍹'],
+ 'La manada brinda':['Bebidas para brindar en grupo.','🍷'],
+ 'Clásicos sin rodeos':['Clásicos de la barra.','🍸']
+};
+const foodPhoto='https://online.fliphtml5.com/saihg/tfwa/markdown/images/4fe059767678217f0c7e1dd68e02a9d2e729d7288365798b685a907fef70f532.webp';
+const drinkPhoto='https://online.fliphtml5.com/saihg/tfwa/markdown/images/dc46e616c1915aa2f06d7f861a5f07d5b1b404344f1d4af8ba56f1df6c3cd583.webp';
+function render(){
+ const m=$('#m'),top=$('#top'),foot=$('#foot');
+ top.hidden=view==='home';foot.hidden=view==='home';
+ if(view==='home'){
+  m.innerHTML=`<div class="home-screen"><div class="chalk-rule"></div><div class="home-prompt"><strong>¿Qué se te antoja?</strong><span>Elige una sección para empezar</span></div><div class="choice-grid"><button class="choice" data-group="food"><img src="${foodPhoto}" alt="Hamburguesa a la parrilla con papas fritas, imagen de la carta pública del restaurante"><span class="choice-copy"><span class="choice-icon">🔥</span><b>Platos</b><small>Parrillas, alitas, hamburguesas y más</small></span><span class="choice-arrow">›</span></button><button class="choice" data-group="drinks"><img src="${drinkPhoto}" alt="Refrescos frutales en vasos, imagen de la carta pública del restaurante"><span class="choice-copy"><span class="choice-icon">🥤</span><b>Bebidas</b><small>Refrescos, infusiones y clásicos</small></span><span class="choice-arrow">›</span></button></div></div>`;
+  $('#step-title').textContent='';return;
+ }
+ if(view==='categories'){
+  const ids=D.map((_,a)=>a).filter(a=>group==='food'?a<6:a>=6),label=group==='food'?'Platos':'Bebidas';
+  $('#step-title').textContent=label;$('#step-caption').textContent='Elige una categoría';
+  const photo=group==='food'?foodPhoto:drinkPhoto;
+  m.innerHTML=`<div class="category-banner"><img src="${photo}" alt="${group==='food'?'Hamburguesa a la parrilla y papas fritas':'Refrescos frutales del restaurante'}"><div class="category-banner-copy"><b>${group==='food'?'Sabor a las brasas':'Un brindis a tu manera'}</b><span>${group==='food'?'Sabores con carácter, hechos para disfrutar.':'Refrescos, bebidas calientes y clásicos.'}</span></div></div><div class="category-grid">${ids.map(a=>{const s=D[a],d=info[s.n]||['Descubre las opciones de esta categoría.',s.e];return `<button class="category-card" data-cat="${a}"><span class="category-icon" aria-hidden="true">${d[1]}</span><span><b>${s.c||s.n}</b><small>${d[0]}</small></span><span class="category-arrow" aria-hidden="true">›</span></button>`}).join('')}</div>`;
+  return;
+ }
+ const s=D[category];$('#step-title').textContent=s.c||s.n;$('#step-caption').textContent='Elige algo rico';
+ m.innerHTML=`<div class="product-heading"><h2>${s.e} ${s.n}</h2>${s.o?`<p>${s.o}</p>`:s.s?`<p class="sc">${s.s}</p>`:''}</div><div class="pl">${s.i.map((x,b)=>{const id=category+'-'+b;return `<div class="it"><div class="r1"><span class="item-icon" aria-hidden="true">${ico(x[0],s.e)}</span><span class="nm item-name">${x[0]}</span><i class="dl"></i><b class="pr">${P(x[1])}</b></div><div class="r2"><p class="d">${x[2]}</p><div id="f${id}">${ctl(id)}</div></div></div>`}).join('')}</div>`;
+}
+function bar(){
+ const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0),t=ids.reduce((s,i)=>s+cart[i]*it(i)[1],0);
+ $('#bar').classList.toggle('on',n>0);
+ $('#bt').textContent='Mi pedido: '+n+(n==1?' producto':' productos');
+ $('#tp').textContent=P(t);$('#tot').textContent=P(t);
+ $('#li').innerHTML=ids.map(i=>{const k=i.split('-'),s=D[k[0]],x=it(i),qty=cart[i];return `<div class="li"><div class="li-main"><span class="li-icon" aria-hidden="true">${ico(x[0],s.e)}</span><div class="li-copy"><b>${x[0]}</b><div class="d">${x[2]}</div><div class="li-price">${P(x[1])} cada uno</div></div></div><div class="li-controls"><span class="line-total">${P(x[1]*qty)}</span><div class="q2"><button class="b" data-s="${i}" aria-label="Quitar una unidad de ${x[0]}">−</button><span>${qty}</span><button class="b" data-a="${i}" aria-label="Agregar una unidad de ${x[0]}">+</button></div></div></div>`}).join('');
+ if(!n)$('#ov').classList.remove('on');
+}
+function setGroup(next){group=next;view='categories';category=null;render();scrollTo({top:0,behavior:'smooth'})}
+render();
+addEventListener('scroll',()=>document.body.classList.toggle('sd',scrollY>180),{passive:true});
+document.addEventListener('click',e=>{
+ const ov=$('#ov'),t=e.target.closest('button');
+ if(e.target===ov){ov.classList.remove('on');return}
+ if(!t)return;
+ const d=t.dataset;
+ if(d.group)return setGroup(d.group);
+ if(d.cat!==undefined){category=Number(d.cat);view='products';render();scrollTo({top:0,behavior:'smooth'});return}
+ if(t.id==='back'){view=view==='products'?'categories':'home';category=null;render();scrollTo({top:0,behavior:'smooth'});return}
+ const id=d.a||d.s;
+ if(id){cart[id]=(cart[id]||0)+(d.a?1:-1);if(cart[id]<1)delete cart[id];render();bar();return}
+ if(t.id=='ob')ov.classList.add('on');
+ if(t.id=='cl')ov.classList.remove('on');
+ if(t.id=='em'){for(const k in cart)delete cart[k];render();bar()}
+});
+render();
+</script>
+</body>
+</html>
